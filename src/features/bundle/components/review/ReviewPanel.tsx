@@ -2,6 +2,7 @@ import { Price } from '@/components/ui/Price'
 import { getReviewGroups, getTotals } from '../../domain/selectors'
 import { useBundleStore } from '../../store/useBundleStore'
 import { ReviewLineItem } from './ReviewLineItem'
+import { REVIEW_TITLE_ID } from './reviewIds'
 import { ReviewRow } from './ReviewRow'
 import { ReviewSummary } from './ReviewSummary'
 
@@ -12,7 +13,7 @@ export function ReviewPanel() {
   const { shipping } = catalog
 
   return (
-    <aside aria-labelledby="review-title" className="bg-panel pt-[15px] md:rounded-card">
+    <aside aria-labelledby={REVIEW_TITLE_ID} className="bg-panel pt-[15px] md:rounded-card">
       <p className="px-[15px] text-[10px] leading-none font-medium tracking-[1.6px] text-label uppercase md:text-xs">
         Review
       </p>
@@ -21,7 +22,11 @@ export function ReviewPanel() {
       <div className="grid items-start gap-2.5 px-5 pt-[25px] pb-[31px] md:max-xl:grid-cols-2 md:max-xl:gap-8 lg:max-xl:gap-[52px] lg:max-xl:px-10 xl:pr-[29px]">
         <div className="min-w-0 space-y-2.5">
           <header className="space-y-[5px] tracking-[0.6px]">
-            <h2 id="review-title" className="text-[22px] leading-none font-semibold text-heading">
+            <h2
+              id={REVIEW_TITLE_ID}
+              tabIndex={-1}
+              className="text-[22px] leading-none font-semibold text-heading"
+            >
               Your security system
             </h2>
             <p className="text-xs leading-[1.3] font-medium text-heading/75 md:text-sm">

@@ -43,6 +43,7 @@ test('each color is its own line, and switching color removes nothing', () => {
 test('taking a line to zero removes it and unselects its card', () => {
   click(panel(), 'Remove one Wyze Cam v4')
   expect(panel().queryByText('Wyze Cam v4')).toBeNull()
+  expect(document.activeElement).toBe(panel().getByRole('heading', { level: 2 }))
   expect(screen.getByRole('button', { name: /^Choose your cameras/ }).textContent).toContain(
     '1 selected',
   )

@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 6 in progress. We work in small steps and review after each one.
-**Next step:** keyboard and screen reader check.
+**Status:** phase 6 done. We work in small steps and review after each one.
+**Next step:** README and the clean-clone check.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -166,11 +166,12 @@ The design only shows these steps closed. Their descriptions, and everything abo
 ### 6. Responsive and polish
 - [x] Match the desktop design (19 measured elements are within 1.2px vertically at 1440px)
 - [x] Tablet and phone layouts (no overflow from 320px to 1280px, all steps)
-- [ ] Keyboard and screen reader support
+- [x] Keyboard and screen reader support
 
 ### 7. Delivery
 - [ ] README: run instructions, decisions, tradeoffs, anything unfinished
   - Must mention: we added extra products to steps 2-4 that are not in the design, with made-up prices, descriptions and icons.
+  - Mention: three text colors from the design have low contrast (1.9 to 4.1, the guideline is 4.5). We kept them to match the design.
   - Mention: on Windows, tests fail if the terminal path starts with a lowercase `c:`. Fix: `cd` to the folder with a capital `C:`.
 - [ ] Install, build and run from a clean clone
 - [ ] Final check against every requirement in the brief

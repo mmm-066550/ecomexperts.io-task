@@ -51,14 +51,16 @@ test('the step count goes up once per product, not per color', () => {
 
 test('selecting a plan replaces the other one, and clicking it again removes it', () => {
   fireEvent.click(screen.getByRole('button', { name: /^Choose your plan/ }))
+  const planButton = (name: string) =>
+    screen.getByRole('button', { name: new RegExp(`^Select(ed)? ${name}$`) })
   const isPressed = (name: string) =>
-    screen.getByRole('button', { name: `Select ${name}` }).getAttribute('aria-pressed')
+    planButton(name).getAttribute('aria-pressed')
   expect(isPressed('Cam Unlimited')).toBe('true')
 
-  fireEvent.click(screen.getByRole('button', { name: 'Select Cam Plus' }))
+  fireEvent.click(planButton('Cam Plus'))
   expect(isPressed('Cam Plus')).toBe('true')
   expect(isPressed('Cam Unlimited')).toBe('false')
 
-  fireEvent.click(screen.getByRole('button', { name: 'Select Cam Plus' }))
+  fireEvent.click(planButton('Cam Plus'))
   expect(isPressed('Cam Plus')).toBe('false')
 })
