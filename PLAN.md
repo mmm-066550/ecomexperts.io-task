@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 3 done. We work in small steps and review after each one.
-**Next step:** review panel with synced steppers.
+**Status:** phase 4 done. We work in small steps and review after each one.
+**Next step:** save and restore.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -155,9 +155,9 @@ The design only shows these steps closed. Their descriptions, and everything abo
 - [x] Steps 1-4 rendered from data
 
 ### 4. Review panel
-- [ ] Grouped lines with synced steppers
-- [ ] Shipping, guarantee, financing, total and savings
-- [ ] Checkout confirmation
+- [x] Grouped lines with synced steppers
+- [x] Shipping, guarantee, financing, total and savings
+- [x] Checkout confirmation
 
 ### 5. Save and restore
 - [ ] Versioned localStorage save on click
