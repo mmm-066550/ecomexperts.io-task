@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 2 in progress. We work in small steps and review after each one.
-**Next step:** Zustand store, with tests.
+**Status:** phase 2 done. We work in small steps and review after each one.
+**Next step:** shared UI: stepper, price, badge, button.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -145,7 +145,7 @@ The design only shows these steps closed. Their descriptions, and everything abo
 ### 2. Data and logic
 - [x] Define types and `bundle.json`, with data tests
 - [x] Write pricing and selectors, with tests
-- [ ] Build the Zustand store, with tests
+- [x] Build the Zustand store, with tests
 
 ### 3. Builder
 - [ ] Shared UI: stepper, price, badge, button
