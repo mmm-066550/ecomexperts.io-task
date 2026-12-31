@@ -4,7 +4,7 @@
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
 **Status:** phase 1 in progress. We work in small steps and review after each one.
-**Next step:** theme tokens and font.
+**Next step:** export images and icons from Figma.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -123,7 +123,7 @@ Our defaults (can change):
 
 ### 1. Setup
 - [x] Create the Vite project with TypeScript, Tailwind and Vitest
-- [ ] Add theme tokens and fonts
+- [x] Add theme tokens and fonts
 - [ ] Export images and icons from Figma
 
 ### 2. Data and logic
@@ -153,6 +153,7 @@ Our defaults (can change):
 
 ### 7. Delivery
 - [ ] README: run instructions, decisions, tradeoffs, anything unfinished
+  - Mention: on Windows, tests fail if the terminal path starts with a lowercase `c:`. Fix: `cd` to the folder with a capital `C:`.
 - [ ] Install, build and run from a clean clone
 - [ ] Final check against every requirement in the brief
 
@@ -162,4 +163,4 @@ Our defaults (can change):
 ## Resolved questions
 
 1. **Pan v3 price:** follow the design, because the brief says the app must load exactly like it. The JSON gets a separate bundle price for the review panel ($23.99 each, compare-at $28.99). Explain this in the README.
-2. **Gilroy font:** no licensed files, so we use the closest free font, with Gilroy first in the font stack. Explain this in the README.
+2. **Gilroy font:** no licensed files, so we use Urbanist, with Gilroy first in the font stack. Of six free fonts compared, it was the best overall match: text widths within 3% on average, similar weight, and a real italic. Explain this in the README.
