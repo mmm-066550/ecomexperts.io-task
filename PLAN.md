@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 2 done. We work in small steps and review after each one.
-**Next step:** shared UI: stepper, price, badge, button.
+**Status:** phase 3 in progress. We work in small steps and review after each one.
+**Next step:** accordion and step headers.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -148,7 +148,7 @@ The design only shows these steps closed. Their descriptions, and everything abo
 - [x] Build the Zustand store, with tests
 
 ### 3. Builder
-- [ ] Shared UI: stepper, price, badge, button
+- [x] Shared UI: stepper, price, badge, button
 - [ ] Accordion and step headers
 - [ ] Product card with variant selector
 - [ ] Steps 1-4 rendered from data

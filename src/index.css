@@ -31,6 +31,7 @@
 
   /* Corner radii */
   --radius-card: 10px;
+  --radius-button: 7px;
   --radius-thumb: 5px;
   --radius-control: 4px;
   --radius-tag: 3px;
