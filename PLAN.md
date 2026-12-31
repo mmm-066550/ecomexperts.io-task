@@ -4,7 +4,7 @@
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
 **Status:** phase 3 in progress. We work in small steps and review after each one.
-**Next step:** accordion and step headers.
+**Next step:** product card with color selector.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -149,7 +149,7 @@ The design only shows these steps closed. Their descriptions, and everything abo
 
 ### 3. Builder
 - [x] Shared UI: stepper, price, badge, button
-- [ ] Accordion and step headers
+- [x] Accordion and step headers
 - [ ] Product card with variant selector
 - [ ] Steps 1-4 rendered from data
 
