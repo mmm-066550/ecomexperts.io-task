@@ -35,7 +35,7 @@ export function ProductCard({ product, selection }: Props) {
         <img
           src={product.image}
           alt=""
-          className={`aspect-square w-full object-contain dark:rounded-thumb dark:bg-white ${product.category === 'plan' ? 'p-4 min-[400px]:p-6' : ''}`}
+          className={`aspect-square w-full photo-outline object-contain ${product.category === 'plan' ? 'p-4 min-[400px]:p-6' : ''}`}
         />
         {product.badge && (
           <div className="absolute top-0 left-0 flex">

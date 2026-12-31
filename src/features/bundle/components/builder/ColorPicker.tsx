@@ -24,7 +24,7 @@ export function ColorPicker({ product, variants, activeId, onSelect }: Props) {
             onChange={() => onSelect(variant.id)}
             className="sr-only"
           />
-          <img src={variant.swatch} alt="" className="size-6 object-contain dark:mr-1 dark:size-5 dark:rounded-control dark:bg-white" />
+          <img src={variant.swatch} alt="" className="photo-outline size-6 object-contain" />
           {variant.label}
         </label>
       ))}

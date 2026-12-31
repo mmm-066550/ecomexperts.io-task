@@ -16,7 +16,7 @@ export function ReviewRow({ image, imageClassName = '', name, stepper, price }: 
         <img
           src={image}
           alt=""
-          className={`size-[41px] shrink-0 rounded-thumb bg-white object-contain ${imageClassName}`}
+          className={`size-[41px] shrink-0 photo-outline rounded-thumb bg-white object-contain dark:bg-transparent ${imageClassName}`}
         />
         <span className="min-w-0 flex-1 text-xs leading-4 font-medium md:text-sm tracking-[0.005em]">
           {name}

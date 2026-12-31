@@ -88,6 +88,13 @@
   --color-control-disabled: #2a3042;
 }
 
+/* A thin light outline, so black products stay visible on dark cards. */
+@utility photo-outline {
+  @variant dark {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.6));
+  }
+}
+
 @layer base {
   body {
     @apply bg-page font-sans text-body antialiased transition-colors;
