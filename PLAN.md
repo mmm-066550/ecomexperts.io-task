@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 4 done. We work in small steps and review after each one.
-**Next step:** save and restore.
+**Status:** phase 5 done. We work in small steps and review after each one.
+**Next step:** match the desktop design, then tablet and phone.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -160,8 +160,8 @@ The design only shows these steps closed. Their descriptions, and everything abo
 - [x] Checkout confirmation
 
 ### 5. Save and restore
-- [ ] Versioned localStorage save on click
-- [ ] Restore and validate on load, with tests
+- [x] Versioned localStorage save on click
+- [x] Restore and validate on load, with tests
 
 ### 6. Responsive and polish
 - [ ] Match the desktop design

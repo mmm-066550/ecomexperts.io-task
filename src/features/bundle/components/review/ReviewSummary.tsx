@@ -4,6 +4,7 @@ import { formatPrice, getMonthlyPayment } from '../../domain/pricing'
 import type { Totals } from '../../domain/selectors'
 import { useBundleStore } from '../../store/useBundleStore'
 import { CheckoutDialog } from './CheckoutDialog'
+import { SaveSystemButton } from './SaveSystemButton'
 
 export function ReviewSummary({ total, compareAtTotal, savings }: Totals) {
   const { financing, guarantee } = useBundleStore((state) => state.catalog)
@@ -42,6 +43,7 @@ export function ReviewSummary({ total, compareAtTotal, savings }: Totals) {
       <Button look="primary" className="mt-1" onClick={() => checkoutDialog.current?.showModal()}>
         Checkout
       </Button>
+      <SaveSystemButton />
       <CheckoutDialog ref={checkoutDialog} total={total} />
     </div>
   )

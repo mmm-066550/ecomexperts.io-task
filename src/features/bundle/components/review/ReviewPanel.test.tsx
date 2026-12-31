@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, expect, test } from 'vitest'
 import App from '@/App'
 
@@ -53,6 +53,22 @@ test('the required hub cannot be changed', () => {
   for (const button of hub.getAllByRole<HTMLButtonElement>('button')) {
     expect(button.disabled).toBe(true)
   }
+})
+
+test('a saved system comes back on the next visit, and unsaved changes do not', () => {
+  fireEvent.click(card('Wyze Cam v4').getByLabelText('Black'))
+  click(card('Wyze Cam v4'), /^Add one/)
+  click(panel(), 'Save my system for later')
+  expect(panel().getByRole('status').textContent).toMatch(/^Saved!/)
+
+  click(card('Wyze Cam v4'), /^Add one/)
+  expect(panel().getByRole('status').textContent).toBe('')
+
+  cleanup()
+  render(<App />)
+  expect(quantity(panel(), 'Wyze Cam v4, White')).toBe('1')
+  expect(quantity(panel(), 'Wyze Cam v4, Black')).toBe('1')
+  expect(card('Wyze Cam v4').getByLabelText<HTMLInputElement>('Black').checked).toBe(true)
 })
 
 test('checkout opens a confirmation', () => {
