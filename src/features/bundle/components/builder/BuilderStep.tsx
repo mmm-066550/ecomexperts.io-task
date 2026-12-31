@@ -37,7 +37,7 @@ export function BuilderStep({ step, number, totalSteps, children }: Props) {
             aria-expanded={isOpen}
             aria-controls={isOpen ? panelId : undefined}
             onClick={() => toggleStep(step.id)}
-            className={`flex w-full cursor-pointer items-center gap-2 px-[15px] pt-[19px] text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${isOpen ? 'pb-[15px]' : 'pb-[19px]'}`}
+            className={`flex w-full cursor-pointer items-center gap-2 px-[15px] pt-[19px] text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${isOpen ? 'pb-[15px]' : 'pb-[19px]'}`}
           >
             <span className="grid size-5 shrink-0 place-content-center md:size-[26px]">
               <img src={step.icon} alt="" className="max-w-none max-md:scale-77" />
@@ -48,17 +48,21 @@ export function BuilderStep({ step, number, totalSteps, children }: Props) {
             <span className="flex shrink-0 items-center gap-1">
               {/* Closed steps show their count on phones only, as in the design. */}
               <span
-                className={`text-sm leading-4 font-medium text-brand ${isOpen ? '' : 'md:hidden'}`}
+                className={`text-sm leading-4 font-medium text-accent ${isOpen ? '' : 'md:hidden'}`}
               >
                 {selectedCount} selected
               </span>
-              <img src={`/images/icons/chevron-${isOpen ? 'up' : 'down'}.svg`} alt="" />
+              <img
+                src="/images/icons/chevron-down.svg"
+                alt=""
+                className={`transition-transform duration-200 dark:brightness-200 ${isOpen ? 'rotate-180' : ''}`}
+              />
             </span>
           </button>
         </h2>
 
         {isOpen && (
-          <div id={panelId} role="region" aria-labelledby={headerId} className="px-[15px] pb-5">
+          <div id={panelId} role="region" aria-labelledby={headerId} className="animate-reveal px-[15px] pb-5">
             {children}
           </div>
         )}

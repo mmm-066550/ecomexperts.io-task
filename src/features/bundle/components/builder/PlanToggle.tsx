@@ -11,7 +11,7 @@ export function PlanToggle({ name, isSelected, onToggle }: Props) {
       type="button"
       aria-pressed={isSelected}
       onClick={onToggle}
-      className={`h-7 cursor-pointer rounded-control border border-brand px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${isSelected ? 'bg-brand text-white' : 'text-brand hover:bg-brand/5'}`}
+      className={`h-7 cursor-pointer transition active:scale-95 rounded-control border border-accent px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${isSelected ? 'bg-brand text-white' : 'text-accent hover:bg-accent/5'}`}
     >
       {isSelected ? 'Selected' : 'Select'}
       <span className="sr-only"> {name}</span>

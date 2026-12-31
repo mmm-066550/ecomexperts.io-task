@@ -17,7 +17,8 @@ Then open the URL it prints. Other commands:
 |---|---|
 | `npm run build` | Type-checks and builds for production |
 | `npm run preview` | Serves the production build |
-| `npm test` | Runs the tests |
+| `npm test` | Runs the unit and component tests |
+| `npm run test:e2e` | Runs the browser tests, on desktop and phone sizes. Needs Google Chrome |
 | `npm run lint` | Runs the linter |
 
 **Windows:** if the tests fail with "failed to find the current suite", your terminal path starts with a lowercase `c:`. Run `cd` to the project folder with a capital `C:` and try again. This is a Vitest issue.
@@ -32,7 +33,9 @@ src/
     services/      loads the catalog, saves and restores the system
     store/         Zustand store
     components/    builder/ and review/
-  components/ui/   shared stepper, price, badge and button
+  components/ui/   shared stepper, price, badge, button and dialog
+  lib/             money helpers
+e2e/               browser tests
 ```
 
 - **Quantities are the only source of truth.** They are stored per color, for example `{ "cam-v4:white": 1 }`. The cards, counts, review lines and totals are all calculated from them, so they can't get out of sync.
@@ -61,6 +64,15 @@ The descriptions of the products from the design in these steps are ours too. To
 - **Color names in the review** appear only when two or more colors of a product are selected. The design shows no color for a single one.
 - **Tablet (768-1279px).** The review panel goes below the steps, based on the stacked frame in the design. We kept two cards per row instead of five, to fit real tablets.
 
+## Extras we added
+
+These are not in the brief or the design. None of them changes how the app first loads, apart from the small dark mode button in the corner.
+
+- **Dark mode**, off by default and remembered. Our own colors.
+- **Animations** when steps open, review lines appear and the total changes. They are turned off for people who ask their device for reduced motion.
+- **Start over**, which brings back the default system and deletes the saved one. It appears once something changes.
+- **GitHub Actions**, which runs the linter, tests and build on every push to `main`.
+
 ## Differences from the design
 
 - **Font.** Gilroy needs a license, so we bundled Urbanist, the closest free match we found. Gilroy is used if it is installed. Text widths differ slightly.
@@ -70,7 +82,7 @@ The descriptions of the products from the design in these steps are ours too. To
 
 ## Known limits
 
-- **Contrast.** Three text colors from the design are hard to read on light blue (contrast of 1.9 to 4.1, where the guideline is 4.5). We kept them to match the design.
+- **Contrast.** Three text colors from the design are hard to read on light blue (contrast of 1.9 to 4.1, where the guideline is 4.5). We kept them to match the design. Dark mode doesn't have this problem.
 - **Photos.** The card photo doesn't change with the color, because the design has no large photo for every color.
 - **Checkout** shows a confirmation only, and all "Learn More" links go to the Wyze home page.
 - **No backend.** The data is a local JSON file, loaded in `services/catalog.ts`.

@@ -1,5 +1,4 @@
-/** All prices are whole cents, to avoid floating point rounding. */
-export type Cents = number
+import type { Cents } from '@/lib/money'
 
 export type StepId = 'cameras' | 'plan' | 'sensors' | 'protection'
 

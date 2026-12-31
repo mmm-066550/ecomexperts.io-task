@@ -1,5 +1,6 @@
+import type { Cents } from '@/lib/money'
 import { getBundleUnitPrices } from './pricing'
-import type { BundleCatalog, CategoryId, Cents, Product, Quantities, Step, Variant } from './types'
+import type { BundleCatalog, CategoryId, Product, Quantities, Step, Variant } from './types'
 
 export interface ReviewLine {
   key: string

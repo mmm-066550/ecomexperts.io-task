@@ -1,11 +1,5 @@
-import type { BundleCatalog, Cents, Product } from './types'
-
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
-
-/** 2798 -> "$27.98" */
-export function formatPrice(cents: Cents): string {
-  return dollars.format(cents / 100)
-}
+import type { Cents } from '@/lib/money'
+import type { BundleCatalog, Product } from './types'
 
 /** Unit prices in the review panel, where a bundle price wins over the card price. */
 export function getBundleUnitPrices(product: Product): { price: Cents; compareAtPrice?: Cents } {

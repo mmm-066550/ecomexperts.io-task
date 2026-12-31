@@ -176,6 +176,13 @@ The design only shows these steps closed. Their descriptions, and everything abo
 - [x] Install, build and run from a clean copy (repeat with a real clone after pushing)
 - [x] Final check against every requirement in the brief
 
+### 8. Extras
+- [x] Smaller images (2 MB to under 250 KB)
+- [x] Shared money helpers, so UI components don't depend on the feature
+- [x] Browser tests and GitHub Actions
+- [x] Start over button
+- [x] Dark mode and animations
+
 ### Bonus (later)
 - [ ] Small API serving the bundle JSON
 

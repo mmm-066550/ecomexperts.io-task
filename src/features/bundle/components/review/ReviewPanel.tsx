@@ -42,7 +42,7 @@ export function ReviewPanel() {
               {/* The design spaces sensors a little closer than cameras. */}
               <ul className={group.id === 'sensors' ? 'space-y-2' : 'space-y-3'}>
                 {group.lines.map((line) => (
-                  <li key={line.key}>
+                  <li key={line.key} className="animate-reveal">
                     <ReviewLineItem line={line} />
                   </li>
                 ))}

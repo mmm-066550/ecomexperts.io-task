@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest'
 import { getCatalog } from '../services/catalog'
+import { loadSystem } from '../services/savedSystem'
 import { createBundleStore, type BundleStore } from './createBundleStore'
 
 let store: BundleStore
@@ -71,6 +72,22 @@ describe('plans', () => {
     store.getState().setQuantity('cam-unlimited', 0)
     expect(quantityOf('cam-unlimited')).toBe(0)
   })
+})
+
+test('starting over restores the default system and deletes the saved one', () => {
+  const { setQuantity, selectVariant, toggleStep, save, startOver } = store.getState()
+  setQuantity('cam-v4:white', 5)
+  selectVariant('cam-v4', 'black')
+  toggleStep('plan')
+  save()
+  startOver()
+
+  expect(store.getState()).toMatchObject({
+    quantities: getCatalog().initialState.quantities,
+    activeVariants: { 'cam-v4': 'white', 'cam-pan-v3': 'white' },
+    openStepId: 'cameras',
+  })
+  expect(loadSystem(getCatalog())).toBeUndefined()
 })
 
 test('only one step is open, and toggling the open step closes it', () => {

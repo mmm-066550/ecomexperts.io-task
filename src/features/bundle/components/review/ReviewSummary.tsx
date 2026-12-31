@@ -1,10 +1,12 @@
 import { useRef } from 'react'
 import { Button } from '@/components/ui/Button'
-import { formatPrice, getMonthlyPayment } from '../../domain/pricing'
+import { formatPrice } from '@/lib/money'
+import { getMonthlyPayment } from '../../domain/pricing'
 import type { Totals } from '../../domain/selectors'
 import { useBundleStore } from '../../store/useBundleStore'
 import { CheckoutDialog } from './CheckoutDialog'
 import { SaveSystemButton } from './SaveSystemButton'
+import { StartOverButton } from './StartOverButton'
 
 export function ReviewSummary({ total, compareAtTotal, savings }: Totals) {
   const { financing, guarantee } = useBundleStore((state) => state.catalog)
@@ -31,7 +33,8 @@ export function ReviewSummary({ total, compareAtTotal, savings }: Totals) {
                 {formatPrice(compareAtTotal)}
               </s>
             )}
-            <strong className="text-2xl leading-8 font-bold text-brand">
+            {/* A new key restarts the animation whenever the total changes. */}
+            <strong key={total} className="animate-pop text-2xl leading-8 font-bold text-accent">
               <span className="sr-only">Total </span>
               {formatPrice(total)}
             </strong>
@@ -48,6 +51,7 @@ export function ReviewSummary({ total, compareAtTotal, savings }: Totals) {
         Checkout
       </Button>
       <SaveSystemButton />
+      <StartOverButton />
       <CheckoutDialog ref={checkoutDialog} total={total} />
     </div>
   )

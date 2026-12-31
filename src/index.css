@@ -3,12 +3,18 @@
 @import '@fontsource-variable/urbanist/wght-italic.css';
 
 /* Design tokens taken from the Figma file. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
   /* Gilroy is a commercial font, so Urbanist is the bundled stand-in. */
   --font-sans: 'Gilroy', 'Urbanist Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Brand and surfaces */
   --color-brand: #4e2fd2;
+  /* The brand color as text or a border. Lighter in dark mode, unlike filled buttons. */
+  --color-accent: #4e2fd2;
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
   --color-panel: #edf4ff;
   --color-success: #0aa288;
   --color-link: #0000ee;
@@ -37,10 +43,63 @@
   --radius-control: 4px;
   --radius-tag: 3px;
   --radius-chip: 2px;
+
+  --animate-reveal: reveal 220ms ease-out;
+  --animate-pop: pop 260ms ease-out;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes pop {
+    40% {
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* Not in the design. Light stays the default. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-accent: #a99bff;
+  --color-page: #0f1117;
+  --color-panel: #1a1d29;
+  --color-surface: #252a3a;
+  --color-success: #3ddbb9;
+  --color-link: #9db2ff;
+
+  --color-heading: #f3f4f8;
+  --color-body: #f3f4f8;
+  --color-label: #c3c8d4;
+  --color-price: #c9ced9;
+  --color-compare: #a3abba;
+  --color-sale: #ff8a7d;
+  --color-category: #a3abba;
+
+  --color-divider: #3b4256;
+  --color-chip-border: #6b7391;
+  --color-chip-active: #1df0bb1f;
+  --color-control: #3a4158;
+  --color-control-border: #4b536d;
+  --color-control-disabled: #2a3042;
 }
 
 @layer base {
   body {
-    @apply bg-white font-sans text-body antialiased;
+    @apply bg-page font-sans text-body antialiased transition-colors;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    *::backdrop {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
   }
 }

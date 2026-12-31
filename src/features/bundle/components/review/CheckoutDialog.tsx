@@ -1,7 +1,7 @@
 import type { Ref } from 'react'
 import { Button } from '@/components/ui/Button'
-import { formatPrice } from '../../domain/pricing'
-import type { Cents } from '../../domain/types'
+import { Dialog } from '@/components/ui/Dialog'
+import { formatPrice, type Cents } from '@/lib/money'
 
 interface Props {
   ref: Ref<HTMLDialogElement>
@@ -11,22 +11,15 @@ interface Props {
 /** Checkout has nowhere to go in this prototype, so it only shows a confirmation. */
 export function CheckoutDialog({ ref, total }: Props) {
   return (
-    <dialog
+    <Dialog
       ref={ref}
-      aria-labelledby="checkout-title"
-      className="m-auto w-[min(360px,calc(100%-32px))] rounded-card p-6 text-center text-body backdrop:bg-black/50"
+      id="checkout-title"
+      title="Your system is ready"
+      text={`Your total is ${formatPrice(total)}. This is a prototype, so no order was placed.`}
     >
-      <h2 id="checkout-title" className="text-[22px] font-semibold text-heading">
-        Your system is ready
-      </h2>
-      <p className="mt-2 mb-5 text-sm font-medium text-heading/75">
-        Your total is {formatPrice(total)}. This is a prototype, so no order was placed.
-      </p>
-      <form method="dialog">
-        <Button look="primary" type="submit">
-          Back to my system
-        </Button>
-      </form>
-    </dialog>
+      <Button look="primary" type="submit">
+        Back to my system
+      </Button>
+    </Dialog>
   )
 }

@@ -22,6 +22,14 @@ export function saveSystem({ quantities, activeVariants, openStepId }: SavedSyst
   }
 }
 
+export function deleteSavedSystem(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Storage is blocked, so there is nothing saved to delete.
+  }
+}
+
 /** Returns undefined when nothing usable is saved, so the app starts with the default system. */
 export function loadSystem(catalog: BundleCatalog): SavedSystem | undefined {
   try {

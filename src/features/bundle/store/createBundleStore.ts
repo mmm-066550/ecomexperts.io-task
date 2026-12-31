@@ -2,7 +2,7 @@ import { createStore } from 'zustand'
 import { updateQuantity } from '../domain/quantities'
 import { getLineKey } from '../domain/selectors'
 import type { BundleCatalog, Quantities, StepId } from '../domain/types'
-import { saveSystem, type SavedSystem } from '../services/savedSystem'
+import { deleteSavedSystem, saveSystem, type SavedSystem } from '../services/savedSystem'
 
 export interface BundleState {
   catalog: BundleCatalog
@@ -15,6 +15,8 @@ export interface BundleState {
   toggleStep: (stepId: StepId) => void
   /** Saves the system in the browser. Returns false if that isn't possible. */
   save: () => boolean
+  /** Goes back to the default system and deletes the saved one. */
+  startOver: () => void
 }
 
 export type BundleStore = ReturnType<typeof createBundleStore>
@@ -53,5 +55,11 @@ export function createBundleStore(catalog: BundleCatalog, saved?: SavedSystem) {
       set((state) => ({ openStepId: state.openStepId === stepId ? null : stepId })),
 
     save: () => saveSystem(get()),
+
+    startOver: () => {
+      deleteSavedSystem()
+      const initial = catalog.initialState
+      set({ ...initial, activeVariants: getStartingVariants(catalog, initial.quantities) })
+    },
   }))
 }

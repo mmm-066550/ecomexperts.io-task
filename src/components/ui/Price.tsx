@@ -1,5 +1,4 @@
-import { formatPrice } from '@/features/bundle/domain/pricing'
-import type { Cents } from '@/features/bundle/domain/types'
+import { formatPrice, type Cents } from '@/lib/money'
 
 interface Props {
   price: Cents
@@ -17,7 +16,7 @@ const looks = {
   review: {
     group: 'text-xs leading-4 tracking-[0.005em] md:text-sm',
     compareAt: 'font-medium text-compare',
-    price: 'font-semibold text-brand',
+    price: 'font-semibold text-accent',
   },
 }
 
