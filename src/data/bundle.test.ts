@@ -1,19 +1,15 @@
 import { expect, test } from 'vitest'
+import { getProductLineKeys } from '@/features/bundle/domain/selectors'
 import type { BundleCatalog } from '@/features/bundle/domain/types'
 import data from './bundle.json'
 
 const catalog = data as BundleCatalog
 const products = catalog.steps.flatMap((step) => step.products)
-const lines = products.flatMap((product) =>
-  product.variants
-    ? product.variants.map((variant) => ({ key: `${product.id}:${variant.id}`, product }))
-    : [{ key: product.id, product }],
-)
+const lineKeys = products.flatMap(getProductLineKeys)
 const { quantities, openStepId } = catalog.initialState
 
 test('product and variant ids are unique', () => {
-  const keys = lines.map((line) => line.key)
-  expect(new Set(keys).size).toBe(keys.length)
+  expect(new Set(lineKeys).size).toBe(lineKeys.length)
   expect(new Set(products.map((product) => product.id)).size).toBe(products.length)
 })
 
@@ -44,8 +40,7 @@ test('every image in the data exists', () => {
 })
 
 test('the initial state only uses known lines, and includes required products', () => {
-  const keys = lines.map((line) => line.key)
-  expect(Object.keys(quantities).filter((key) => !keys.includes(key))).toEqual([])
+  expect(Object.keys(quantities).filter((key) => !lineKeys.includes(key))).toEqual([])
   expect(openStepId).toBe('cameras')
   for (const product of products.filter((item) => item.required)) {
     expect(quantities[product.id], product.name).toBe(1)
@@ -58,18 +53,4 @@ test('at most one plan is selected at the start', () => {
     const selected = step.products.filter((product) => quantities[product.id] > 0)
     expect(selected.length).toBeLessThanOrEqual(1)
   }
-})
-
-test('the initial system matches the totals in the design', () => {
-  let total = 0
-  let compareAtTotal = 0
-  for (const { key, product } of lines) {
-    const quantity = quantities[key] ?? 0
-    const price = product.bundlePrice ?? product.price
-    const compareAt = product.bundleCompareAtPrice ?? product.compareAtPrice ?? price
-    total += price * quantity
-    compareAtTotal += compareAt * quantity
-  }
-  expect(total).toBe(18789)
-  expect(compareAtTotal).toBe(23881)
 })

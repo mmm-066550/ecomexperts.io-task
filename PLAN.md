@@ -4,7 +4,7 @@
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
 **Status:** phase 2 in progress. We work in small steps and review after each one.
-**Next step:** pricing and selectors, with tests.
+**Next step:** Zustand store, with tests.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -144,7 +144,7 @@ The design only shows these steps closed. Their descriptions, and everything abo
 
 ### 2. Data and logic
 - [x] Define types and `bundle.json`, with data tests
-- [ ] Write pricing and selectors, with tests
+- [x] Write pricing and selectors, with tests
 - [ ] Build the Zustand store, with tests
 
 ### 3. Builder
@@ -169,6 +169,7 @@ The design only shows these steps closed. Their descriptions, and everything abo
 
 ### 7. Delivery
 - [ ] README: run instructions, decisions, tradeoffs, anything unfinished
+  - Must mention: we added extra products to steps 2-4 that are not in the design, with made-up prices, descriptions and icons.
   - Mention: on Windows, tests fail if the terminal path starts with a lowercase `c:`. Fix: `cd` to the folder with a capital `C:`.
 - [ ] Install, build and run from a clean clone
 - [ ] Final check against every requirement in the brief
