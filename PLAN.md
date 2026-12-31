@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 1 in progress. We work in small steps and review after each one.
-**Next step:** export images and icons from Figma.
+**Status:** phase 1 done. We work in small steps and review after each one.
+**Next step:** agree on the products for steps 2-4, then define types and `bundle.json`.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -99,6 +99,12 @@ Our defaults (can change):
 - Purple `#4E2FD2`, text `#1F1F1F` and `#0B0D10`, muted `#575757`, card compare-at red `#D8392B`
 - Active chip: border `#0AA288`. Cards: 10px radius, 2px purple border when selected.
 
+### Images
+
+- Files are in `public/images`: product photos, color chips, icons and the guarantee badge.
+- Cam v4 and Pan v3 only have small 48px images for each color. The card keeps its main photo when the color changes, and the review line shows the color's own image.
+- There are no images for products outside the design.
+
 ### Where the design is inconsistent
 
 | Issue | What we do |
@@ -124,7 +130,7 @@ Our defaults (can change):
 ### 1. Setup
 - [x] Create the Vite project with TypeScript, Tailwind and Vitest
 - [x] Add theme tokens and fonts
-- [ ] Export images and icons from Figma
+- [x] Export images and icons from Figma
 
 ### 2. Data and logic
 - [ ] Define types and `bundle.json`
