@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 1 done. We work in small steps and review after each one.
-**Next step:** agree on the products for steps 2-4, then define types and `bundle.json`.
+**Status:** phase 2 in progress. We work in small steps and review after each one.
+**Next step:** pricing and selectors, with tests.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -103,7 +103,17 @@ Our defaults (can change):
 
 - Files are in `public/images`: product photos, color chips, icons and the guarantee badge.
 - Cam v4 and Pan v3 only have small 48px images for each color. The card keeps its main photo when the color changes, and the review line shows the color's own image.
-- There are no images for products outside the design.
+- There are no images for products outside the design, so those use icons we drew in the style of the step icons.
+
+### Products we added (steps 2-4)
+
+The design only shows these steps closed. Their descriptions, and everything about the added products, are ours. Mention this in the README.
+
+| Step | From the design | Added |
+|---|---|---|
+| 2. Plan | Cam Unlimited | Cam Plus, Cam Unlimited Pro |
+| 3. Sensors | Motion Sensor, Sense Hub | Entry Sensor, Leak Sensor, Climate Sensor |
+| 4. Protection | MicroSD Card | Sense Keypad, Outdoor Siren, Solar Panel |
 
 ### Where the design is inconsistent
 
@@ -133,7 +143,7 @@ Our defaults (can change):
 - [x] Export images and icons from Figma
 
 ### 2. Data and logic
-- [ ] Define types and `bundle.json`
+- [x] Define types and `bundle.json`, with data tests
 - [ ] Write pricing and selectors, with tests
 - [ ] Build the Zustand store, with tests
 
