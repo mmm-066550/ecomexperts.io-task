@@ -19,7 +19,7 @@ export function Builder() {
   }
 
   return (
-    <div className="flex flex-col gap-[13px]">
+    <div className="flex flex-col gap-[5px] md:gap-[13px]">
       {steps.map((step, index) => {
         const nextStep = steps.at(index + 1)
         return (

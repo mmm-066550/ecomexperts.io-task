@@ -21,7 +21,7 @@ export function ReviewLineItem({ line }: { line: ReviewLine }) {
     const [firstWord, ...otherWords] = product.name.split(' ')
     return (
       <div className="flex items-start justify-between gap-4">
-        <span className="flex items-center gap-[3px] text-base leading-none font-bold text-black">
+        <span className="flex items-center gap-[3px] text-sm leading-none md:text-base font-bold text-black">
           <img src={line.image} alt="" />
           <span>
             {firstWord} <span className="text-brand">{otherWords.join(' ')}</span>

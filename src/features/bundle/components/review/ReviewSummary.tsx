@@ -12,9 +12,13 @@ export function ReviewSummary({ total, compareAtTotal, savings }: Totals) {
 
   return (
     <div>
-      <div className="flex items-center justify-between">
-        <img src={guarantee.image} alt={guarantee.imageAlt} className="size-[78px]" />
-        <div className="flex flex-col items-end gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 lg:max-xl:gap-y-4">
+        <img src={guarantee.image} alt={guarantee.imageAlt} className="size-[78px] lg:max-xl:size-[131px]" />
+        <div className="hidden min-w-0 flex-1 tracking-[0.6px] text-heading lg:max-xl:block">
+          <p className="font-semibold">{guarantee.title}</p>
+          <p className="mt-3 leading-5">{guarantee.description}</p>
+        </div>
+        <div className="flex flex-col items-end gap-2 lg:max-xl:w-full lg:max-xl:flex-row lg:max-xl:items-center lg:max-xl:justify-between">
           {total > 0 && (
             <span className="rounded-tag bg-brand px-2 py-[3px] text-xs leading-3 font-medium tracking-[-0.05em] text-white">
               as low as {formatPrice(getMonthlyPayment(total, financing))}/mo

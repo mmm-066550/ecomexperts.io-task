@@ -15,7 +15,7 @@ const looks = {
     price: 'text-price',
   },
   review: {
-    group: 'text-sm leading-4 tracking-[0.005em]',
+    group: 'text-xs leading-4 tracking-[0.005em] md:text-sm',
     compareAt: 'font-medium text-compare',
     price: 'font-semibold text-brand',
   },

@@ -17,7 +17,7 @@ export function SaveSystemButton() {
       <button
         type="button"
         onClick={() => setResult({ ok: save(), quantities })}
-        className="cursor-pointer text-sm leading-[1.2] text-label italic underline hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="mx-auto block cursor-pointer text-xs leading-[1.2] md:text-sm text-label italic underline hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         Save my system for later
       </button>

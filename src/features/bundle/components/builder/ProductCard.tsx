@@ -26,13 +26,16 @@ export function ProductCard({ product, selection }: Props) {
 
   return (
     <article
-      className={`flex h-full items-center gap-[19px] rounded-card border-2 bg-white p-[9px] ${isSelected ? 'border-brand/70' : 'border-transparent'}`}
+      className={`flex h-full items-center gap-3 min-[400px]:gap-[19px] rounded-card border-2 bg-white p-[9px] ${isSelected ? 'border-brand/70' : 'border-transparent'}`}
     >
-      <div className="relative grid w-[101px] shrink-0 place-items-center self-stretch">
+      {/* The minimum height keeps the badge clear of the photo. */}
+      <div
+        className={`relative grid w-20 shrink-0 place-items-center self-stretch min-[400px]:w-[101px] ${product.badge ? 'min-h-[137px]' : ''}`}
+      >
         <img
           src={product.image}
           alt=""
-          className={`size-[101px] object-contain ${product.category === 'plan' ? 'p-6' : ''}`}
+          className={`aspect-square w-full object-contain ${product.category === 'plan' ? 'p-4 min-[400px]:p-6' : ''}`}
         />
         {product.badge && (
           <div className="absolute top-0 left-0 flex">

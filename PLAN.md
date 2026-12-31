@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 5 done. We work in small steps and review after each one.
-**Next step:** match the desktop design, then tablet and phone.
+**Status:** phase 6 in progress. We work in small steps and review after each one.
+**Next step:** keyboard and screen reader check.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -91,7 +91,7 @@ Our defaults (can change):
 ### Layouts
 
 - **Two-column, 1440px:** main desktop target, as the brief describes.
-- **Stacked, 1440px:** review panel below the builder. We use it as the guide for tablet widths.
+- **Stacked, 1440px:** review panel below the builder. We use it as the guide for tablet widths (768-1279px), but keep our two-per-row cards.
 - **Phone, 390px:** adds a "Let's get started!" heading and shows counts on collapsed steps.
 
 ### Styles
@@ -164,8 +164,8 @@ The design only shows these steps closed. Their descriptions, and everything abo
 - [x] Restore and validate on load, with tests
 
 ### 6. Responsive and polish
-- [ ] Match the desktop design
-- [ ] Tablet and phone layouts
+- [x] Match the desktop design (19 measured elements are within 1.2px vertically at 1440px)
+- [x] Tablet and phone layouts (no overflow from 320px to 1280px, all steps)
 - [ ] Keyboard and screen reader support
 
 ### 7. Delivery

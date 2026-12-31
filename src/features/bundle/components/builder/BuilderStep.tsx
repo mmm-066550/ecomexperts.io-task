@@ -21,14 +21,15 @@ export function BuilderStep({ step, number, totalSteps, children }: Props) {
   const panelId = `step-${step.id}-panel`
 
   return (
-    <section className={isOpen ? 'rounded-card bg-panel pt-[15px]' : ''}>
+    <section className={isOpen ? 'bg-panel pt-[15px] md:rounded-card' : ''}>
       <p
         className={`px-[15px] pb-[5px] leading-none font-medium tracking-[1.6px] text-label uppercase ${isOpen ? 'text-xs' : 'text-[10px]'}`}
       >
         Step {number} of {totalSteps}
       </p>
 
-      <div className={`border-t-[0.5px] border-heading ${isOpen ? '' : 'border-b-[0.5px]'}`}>
+      {/* The design has half-pixel lines. A 1px line at half strength looks the same on every screen. */}
+      <div className={`border-t border-heading/50 ${isOpen ? '' : 'border-b'}`}>
         <h2>
           <button
             type="button"
@@ -36,12 +37,12 @@ export function BuilderStep({ step, number, totalSteps, children }: Props) {
             aria-expanded={isOpen}
             aria-controls={isOpen ? panelId : undefined}
             onClick={() => toggleStep(step.id)}
-            className={`flex w-full cursor-pointer items-center gap-2 px-[15px] pt-5 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${isOpen ? 'pb-[15px]' : 'pb-5'}`}
+            className={`flex w-full cursor-pointer items-center gap-2 px-[15px] pt-[19px] text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${isOpen ? 'pb-[15px]' : 'pb-[19px]'}`}
           >
-            <span className="grid size-[26px] shrink-0 place-items-center">
-              <img src={step.icon} alt="" className="max-w-none" />
+            <span className="grid size-5 shrink-0 place-content-center md:size-[26px]">
+              <img src={step.icon} alt="" className="max-w-none max-md:scale-77" />
             </span>
-            <span className="flex-1 text-[22px] leading-none font-semibold text-body">
+            <span className="flex-1 text-lg leading-none md:text-[22px] font-semibold text-body">
               {step.title}
             </span>
             <span className="flex shrink-0 items-center gap-1">
