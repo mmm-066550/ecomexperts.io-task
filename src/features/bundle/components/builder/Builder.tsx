@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button'
 import type { Step } from '../../domain/types'
 import { useBundleStore } from '../../store/useBundleStore'
 import { BuilderStep } from './BuilderStep'
+import { ProductCard } from './ProductCard'
 import { getStepHeaderId } from './stepIds'
 
 export function Builder() {
@@ -23,11 +24,11 @@ export function Builder() {
         const nextStep = steps.at(index + 1)
         return (
           <BuilderStep key={step.id} step={step} number={index + 1} totalSteps={steps.length}>
-            {/* Placeholder until the product cards are built. */}
-            <ul className="space-y-2">
+            {/* Two per row. A last odd card is centered, as in the design. */}
+            <ul className="flex flex-wrap justify-center gap-[15px]">
               {step.products.map((product) => (
-                <li key={product.id} className="rounded-card bg-white p-4">
-                  {product.name}
+                <li key={product.id} className="w-full md:w-[calc(50%-7.5px)]">
+                  <ProductCard product={product} selection={step.selection} />
                 </li>
               ))}
             </ul>

@@ -1,5 +1,5 @@
 import { getBundleUnitPrices } from './pricing'
-import type { BundleCatalog, CategoryId, Cents, Product, Quantities, Step } from './types'
+import type { BundleCatalog, CategoryId, Cents, Product, Quantities, Step, Variant } from './types'
 
 export interface ReviewLine {
   key: string
@@ -32,6 +32,11 @@ export function getLineKey(productId: string, variantId?: string): string {
 export function getProductLineKeys(product: Product): string[] {
   if (!product.variants) return [getLineKey(product.id)]
   return product.variants.map((variant) => getLineKey(product.id, variant.id))
+}
+
+/** The color the card is editing: the picked one, or else the first. */
+export function getActiveVariant(product: Product, pickedVariantId?: string): Variant | undefined {
+  return product.variants?.find((variant) => variant.id === pickedVariantId) ?? product.variants?.[0]
 }
 
 /** A product counts as selected when any of its colors has a quantity. */

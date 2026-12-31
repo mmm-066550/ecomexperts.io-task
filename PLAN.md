@@ -3,8 +3,8 @@
 - **Brief:** https://ecomexperts-io.notion.site/Frontend-Take-Home-Bundle-Builder-3809ca8db0d78021b013da55f3f99acc
 - **Design:** https://www.figma.com/design/JYf61etQVqeseX7oY5alGz/Frontend-Test-Figma?node-id=68-8088
 
-**Status:** phase 3 in progress. We work in small steps and review after each one.
-**Next step:** product card with color selector.
+**Status:** phase 3 done. We work in small steps and review after each one.
+**Next step:** review panel with synced steppers.
 
 Legend: `[ ]` to do, `[x]` done, `[!]` blocked
 
@@ -53,7 +53,8 @@ From the brief:
 Our defaults (can change):
 
 - One step is open at a time. Clicking the open header closes it.
-- Only one plan can be active.
+- Only one plan can be active. Plans use a Select button instead of a stepper.
+- A color is highlighted once it is picked or added. Until then, plus adds the first color.
 - The Sense Hub (Required) is fixed at 1. The design shows both of its buttons disabled.
 - Setting a review line to 0 removes it.
 - Changes made after the last save are lost on reload.
@@ -150,8 +151,8 @@ The design only shows these steps closed. Their descriptions, and everything abo
 ### 3. Builder
 - [x] Shared UI: stepper, price, badge, button
 - [x] Accordion and step headers
-- [ ] Product card with variant selector
-- [ ] Steps 1-4 rendered from data
+- [x] Product card with variant selector
+- [x] Steps 1-4 rendered from data
 
 ### 4. Review panel
 - [ ] Grouped lines with synced steppers

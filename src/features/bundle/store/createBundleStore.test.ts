@@ -13,7 +13,7 @@ test('starts with the system from the design, on step 1', () => {
   const { quantities, openStepId, activeVariants } = store.getState()
   expect(quantities).toEqual(getCatalog().initialState.quantities)
   expect(openStepId).toBe('cameras')
-  expect(activeVariants['cam-v4']).toBe('white')
+  expect(activeVariants).toEqual({ 'cam-v4': 'white', 'cam-pan-v3': 'white' })
 })
 
 describe('quantities', () => {

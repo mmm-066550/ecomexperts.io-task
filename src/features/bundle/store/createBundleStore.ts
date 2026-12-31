@@ -6,7 +6,7 @@ import type { BundleCatalog, Quantities, StepId } from '../domain/types'
 export interface BundleState {
   catalog: BundleCatalog
   quantities: Quantities
-  /** The active color of each product that has colors, by product id. */
+  /** The color picked on each product card, by product id. Missing until one is picked. */
   activeVariants: Record<string, string>
   openStepId: StepId | null
   setQuantity: (lineKey: string, quantity: number) => void
@@ -16,15 +16,14 @@ export interface BundleState {
 
 export type BundleStore = ReturnType<typeof createBundleStore>
 
-/** Starts each product on a color that is already in the system, or else its first color. */
+/** Colors that are already in the system start as the picked ones. */
 function getStartingVariants(catalog: BundleCatalog, quantities: Quantities) {
   const active: Record<string, string> = {}
   for (const product of catalog.steps.flatMap((step) => step.products)) {
-    if (!product.variants) continue
-    const chosen = product.variants.find(
+    const chosen = product.variants?.find(
       (variant) => (quantities[getLineKey(product.id, variant.id)] ?? 0) > 0,
     )
-    active[product.id] = (chosen ?? product.variants[0]).id
+    if (chosen) active[product.id] = chosen.id
   }
   return active
 }
